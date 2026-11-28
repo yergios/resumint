@@ -181,10 +181,15 @@ section {
 .item-header {
     display: flex;
     /* A shared baseline keeps the left-hand text first for extractors that
-       order blocks by their top edge (poppler read "Remote" before the
-       company when the smaller, centered location sat higher). */
+       order blocks by their top edge (poppler reads smaller, centered text on
+       the right first because it sits higher). */
     align-items: baseline;
     justify-content: space-between;
+}
+
+/* Lets the location follow the name on the same line. */
+.item-title h3 {
+    display: inline;
 }
 
 .item-description {
@@ -233,6 +238,15 @@ section {
 
 .responsibilities {
     margin-left: 20px;
+}
+
+/* Entries condensed to a single line */
+.one-line-title {
+    font-weight: 600;
+}
+
+.experience .item.one-line:not(:last-child) {
+    margin-bottom: 3px;
 }
 
 /* Education */
