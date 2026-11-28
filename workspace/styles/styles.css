@@ -23,8 +23,8 @@
     --primary-color: #000000;
     --secondary-color: #213284;
     --text-color: #000000;
-    --light-text: #4a5568;
-    --lightest-text: #718096;
+    --light-text: #2d3748;
+    --muted-text: #4a5568;
     --background-color: #ffffff;
     --light-bg: #f7fafc;
     --border-color: #000000;
@@ -47,12 +47,12 @@
 
 body {
     font-family: var(--font-main);
-    font-size: 12px;
+    font-size: 10pt;
     font-weight: 400;
     text-align: left;
     color: var(--text-color);
     background: var(--light-bg);
-    line-height: 1.5;
+    line-height: 1.3;
     width: 100%;
     height: 100%;
 }
@@ -111,17 +111,18 @@ b {
 }
 
 .name {
-    font-size: 20px;
-    font-weight: normal;
+    font-size: 18pt;
+    font-weight: 600;
     color: var(--primary-color);
     letter-spacing: 1.4px;
 }
 
 .title {
-    font-size: 20px;
+    font-size: 12pt;
     font-weight: normal;
     color: var(--secondary-color);
-    letter-spacing: 1.4px;
+    /* Wider spacing at this size makes PDF text extractors split words. */
+    letter-spacing: 0.5px;
 }
 
 .contact-info {
@@ -129,7 +130,7 @@ b {
     /* Fill row by row so the visual reading order matches the DOM order.
        Position-based PDF text extractors (used by ATS parsers) read left to
        right, top to bottom; a column-flowed grid scrambles the contact list. */
-    grid-template-columns: repeat(3, auto);
+    grid-template-columns: repeat(4, auto);
     grid-auto-flow: row;
     column-gap: 15px;
     row-gap: 3px;
@@ -141,20 +142,25 @@ b {
 .contact-item {
     display: flex;
     align-items: center;
-    color: var(--text-color);
+    color: var(--muted-text);
     white-space: nowrap; /* prevent text wrapping within an item */
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: 10px;
+    font-size: 9pt;
 }
 
 .contact-item svg {
     width: 12px;
     height: 12px;
     margin-right: 5px;
-    color: var(--primary-color);
     flex-shrink: 0;
+}
+
+/* The language list is long enough to widen a single column and unbalance
+   the grid, so it takes two. */
+.contact-languages {
+    grid-column: span 2;
 }
 
 /* Both Experience and Education */
@@ -164,7 +170,7 @@ section {
 
 .section-title {
     font-weight: bold;
-    font-size: 16px;
+    font-size: 12pt;
     color: var(--secondary-color);
     text-transform: uppercase;
     margin-bottom: var(--bottom-margin);
@@ -190,6 +196,7 @@ section {
 .location,
 .date {
     display: inline-block;
+    color: var(--muted-text);
 }
 
 .experience .item:not(:last-child) {
@@ -198,24 +205,18 @@ section {
 
 /* Experience */
 .position {
-    font-size: 14px;
-    font-weight: bold;
+    font-size: 10.5pt;
+    font-weight: 600;
     letter-spacing: 0.5px;
 }
 
 .company {
-    font-size: 14px;
+    font-size: 10.5pt;
     font-weight: bold;
 }
 
-.company-header {
-    margin-bottom: 5px;
-    padding-bottom: 0px;
-    border-bottom: 1px solid var(--lightest-text);
-}
-
 .tech-stack {
-    font-size: 10px;
+    font-size: 9pt;
     font-weight: normal;
     color: var(--light-text);
 }
@@ -237,13 +238,13 @@ section {
 /* Education */
 .institution {
     font-weight: bold;
-    font-size: 12px;
+    font-size: 10pt;
     letter-spacing: 0.5px;
 }
 
 .degree {
     font-weight: normal;
-    font-size: 12px;
+    font-size: 10pt;
     margin-left: 10px;
 }
 
