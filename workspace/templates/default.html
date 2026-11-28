@@ -75,7 +75,7 @@
         {{#each education}}
         {{#if oneLine}}
         <div class="item item-header one-line">
-          <p><span class="one-line-title">{{oneLine}}</span>{{#if institution}}, <span>{{institution}}</span>{{/if}}{{#if location}} · <span class="location">{{location}}</span>{{/if}}</p>
+          <p><span class="one-line-title">{{oneLine}}</span>{{#if qualifier}} <span>({{qualifier}})</span>{{/if}}{{#if institution}}, <span>{{institution}}</span>{{/if}}{{#if location}} · <span class="location">{{location}}</span>{{/if}}</p>
           <p class="date">{{period}}</p>
         </div>
         {{/if}}
