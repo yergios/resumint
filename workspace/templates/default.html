@@ -30,13 +30,16 @@
         </figure>
         {{/if}}
       </header>
+      {{#if basic.summary}}
+      <p class="summary">{{basic.summary}}</p>
+      {{/if}}
 
       <section class="experience">
         <h2 class="section-title">{{metadata.sections.experience}}</h2>
         {{#each experience}}
         {{#if oneLine}}
         <div class="item item-header one-line">
-          <p><span class="one-line-title">{{oneLine}}</span>{{#if company}}, <span>{{company}}</span>{{/if}}{{#if note}} <em>({{note}})</em>{{/if}}{{#if location}} · <span class="location">{{location}}</span>{{/if}}</p>
+          <p><span class="one-line-title">{{oneLine}}</span>{{#if company}}, <span>{{company}}</span>{{/if}}{{#if note}} <span>({{note}})</span>{{/if}}{{#if location}} · <span class="location">{{location}}</span>{{/if}}</p>
           <p class="date">{{period}}</p>
         </div>
         {{/if}}
@@ -45,6 +48,9 @@
           <div class="item-title">
             <h3 class="company">{{company}}</h3>{{#if location}} · <span class="location">{{location}}</span>{{/if}}
           </div>
+          {{#if description}}
+          <p class="company-description">{{description}}</p>
+          {{/if}}
           {{#if techStack}}
           <p class="tech-stack">
             <span class="italic">Tech Stack:</span> {{#each techStack}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
